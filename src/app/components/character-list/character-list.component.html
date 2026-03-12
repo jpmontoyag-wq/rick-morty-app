@@ -1,0 +1,60 @@
+<div class="character-list-container">
+  <div class="header">
+    <h1>🔀 Rick and Morty Characters</h1>
+    <p>Discover all characters from the Rick and Morty universe</p>
+  </div>
+
+  <div class="search-section">
+    <input
+      type="text"
+      placeholder="Search characters by name..."
+      [(ngModel)]="searchQuery"
+      (keyup.enter)="searchCharacters()"
+      class="search-input"
+    />
+    <button (click)="searchCharacters()" class="search-button">Search</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando personajes...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!isLoading && characters.length > 0" class="characters-grid">
+    <app-character-card
+      *ngFor="let character of characters"
+      [character]="character"
+    ></app-character-card>
+  </div>
+
+  <div *ngIf="!isLoading && characters.length === 0 && !error" class="no-data">
+    <p>No characters found</p>
+  </div>
+
+  <div *ngIf="!isLoading && characters.length > 0" class="pagination">
+    <button
+      (click)="previousPage()"
+      [disabled]="currentPage === 1"
+      class="pagination-button"
+    >
+      ← Anterior
+    </button>
+
+    <div class="page-info">
+      Página <span class="current-page">{{ currentPage }}</span> de
+      <span class="total-pages">{{ totalPages }}</span>
+    </div>
+
+    <button
+      (click)="nextPage()"
+      [disabled]="currentPage === totalPages"
+      class="pagination-button"
+    >
+      Siguiente →
+    </button>
+  </div>
+</div>

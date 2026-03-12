@@ -1,0 +1,20 @@
+<div class="character-card">
+  <div class="card-image">
+    <img [src]="character.image" [alt]="character.name" />
+  </div>
+  <div class="card-content">
+    <h2>{{ character.name }}</h2>
+    <div class="card-info">
+      <div class="info-item">
+        <span class="label">Status:</span>
+        <span class="status-badge" [ngClass]="getStatusClass()">
+          {{ character.status }}
+        </span>
+      </div>
+      <div class="info-item">
+        <span class="label">Species:</span>
+        <span class="value">{{ character.species }}</span>
+      </div>
+    </div>
+  </div>
+</div>

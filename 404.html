@@ -9,5 +9,21 @@
 <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;padding:20px}</style><link rel="stylesheet" href="styles.e458d095b1a48e22.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.e458d095b1a48e22.css"></noscript></head>
 <body>
   <app-root>Loading Rick & Morty App…</app-root>
+
+  <script>
+    // Quick runtime sanity check: this script runs even if Angular fails.
+    const badge = document.createElement('div');
+    badge.textContent = 'JS running ✅';
+    badge.style.position = 'fixed';
+    badge.style.bottom = '12px';
+    badge.style.right = '12px';
+    badge.style.padding = '6px 10px';
+    badge.style.background = 'rgba(0,0,0,0.6)';
+    badge.style.color = 'white';
+    badge.style.fontSize = '12px';
+    badge.style.borderRadius = '12px';
+    badge.style.zIndex = '9999';
+    document.body.appendChild(badge);
+  </script>
 <script src="runtime.c23983b326d119d3.js" type="module"></script><script src="polyfills.6212860bfa5895a2.js" type="module"></script><script src="main.8cd8ae27525d3650.js" type="module"></script></body>
 </html>
